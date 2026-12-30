@@ -1,0 +1,312 @@
+(() => {
+  'use strict';
+
+  const html = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+
+  // Theme toggle
+  const savedTheme = localStorage.getItem('ms-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    applyTheme(savedTheme);
+  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  }
+
+  function applyTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    themeToggle.setAttribute(
+      'aria-label',
+      theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+    );
+    localStorage.setItem('ms-theme', theme);
+  }
+
+  themeToggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  // Mobile nav
+  menuToggle.addEventListener('click', () => {
+    const isHidden = mobileNav.classList.toggle('hidden');
+    menuToggle.setAttribute('aria-expanded', String(!isHidden));
+  });
+
+  mobileNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('visible'));
+  }
+
+  // Active nav highlighting
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  function updateActiveNav() {
+    const scrollY = window.scrollY + 120;
+    let current = '';
+    sections.forEach((sec) => {
+      if (scrollY >= sec.offsetTop) current = sec.id;
+    });
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+
+  // Project filters
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectRows = document.querySelectorAll('.project-row');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filter;
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      projectRows.forEach((row) => {
+        const match = cat === 'all' || row.dataset.category === cat;
+        row.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  // Project detail modal data
+  const PROJECTS = {
+    unifilm: {
+      cat: 'Full-Stack Web App · 2026',
+      title: 'UniFilm',
+      summary:
+        'A web application for a university film club built with Spring Boot 4, Thymeleaf, PostgreSQL, and TMDB movie metadata. Focused on a clean paper-and-ink visual style with practical community features.',
+      metrics: [
+        { val: 'Spring Boot 4', label: 'Backend runtime' },
+        { val: 'PostgreSQL + H2', label: 'Prod & test DBs' },
+        { val: 'Docker', label: 'Containerized' },
+      ],
+      highlights: [
+        'Live movie search with TMDB suggestions and trending film strip on the home page.',
+        'Monthly club screening poll where every member gets one editable vote per month.',
+        'Watchlist tracking with status, 1–10 score, verdict buckets, and member profiles with 12-week activity grids.',
+        'Background importer supporting Letterboxd exports/diaries and MyAnimeList XML/usernames.',
+        'BCrypt password authentication and Maven test suite running against in-memory H2.',
+      ],
+      stack: 'Java 17+ · Spring Boot 4 · Thymeleaf · PostgreSQL · H2 · TMDB API · Docker · HTML/CSS/JS',
+      link: 'https://github.com/manojsharma-clg',
+      linkLabel: 'View GitHub Profile',
+    },
+    spam: {
+      cat: 'Machine Learning & NLP · 2026',
+      title: 'SMS / Email Spam Detector',
+      summary:
+        'Trains and benchmarks three TF-IDF text classifiers on the UCI SMS Spam Collection after removing 414 exact duplicates (5,158 unique messages: 4,516 ham, 642 spam) using a stratified 80/20 split.',
+      metrics: [
+        { val: '98.35%', label: 'LogReg accuracy' },
+        { val: '0.9344', label: 'Test F1 score' },
+        { val: '0.9917', label: 'ROC-AUC' },
+      ],
+      highlights: [
+        'Compares Logistic Regression, Calibrated Linear SVC (0.9262 CV F1), and Multinomial Naive Bayes (1.0000 precision).',
+        'Saves the best scikit-learn Pipeline and evaluation metrics to disk with joblib & JSON.',
+        'Provides batch CLI and interactive prediction modes via predict.py.',
+        'Backed by unittest coverage for dataset loading, training, saving, and inference.',
+      ],
+      stack: 'Python · scikit-learn · TF-IDF · joblib · Jupyter Notebook · unittest',
+      link: 'https://github.com/manojsharma-clg',
+      linkLabel: 'View GitHub Profile',
+    },
+    registration: {
+      cat: 'Web Application · 2026',
+      title: 'Student Registration Portal',
+      summary:
+        'A straightforward academic admission portal built with plain HTML/CSS/JS and a zero-dependency Node.js backend, designed like a genuine university form and ready for one-click Render deployment.',
+      metrics: [
+        { val: '5 Sections', label: 'Student fields' },
+        { val: '0 Deps', label: 'Node.js built-ins' },
+        { val: 'Render', label: 'Blueprint ready' },
+      ],
+      highlights: [
+        'Collects personal, contact/address, academic (10th & 12th marks), guardian, and campus preferences.',
+        'Client- and server-side validation including duplicate email and roll number rejection.',
+        'Generates printable acknowledgement slips with unique Application IDs (STU-2026-XXXX).',
+        'Includes a searchable submitted-forms modal table and /healthz endpoint for Render.',
+      ],
+      stack: 'Node.js · REST API · HTML5 · CSS3 · Vanilla JS · Render',
+      link: 'https://github.com/manojsharma-clg/registration-form',
+      linkLabel: 'View Repository on GitHub',
+    },
+    eda: {
+      cat: 'Data Science & EDA · 2026',
+      title: 'Forest Fire EDA & ML Modeling',
+      summary:
+        'A collection of exploratory data analysis and supervised learning notebooks focused on cleaning real-world data, engineering features, and comparing linear and kernel-based models.',
+      metrics: [
+        { val: 'EDA + FE', label: 'Feature pipeline' },
+        { val: '4 Models', label: 'Ridge / LR / SVR / SVC' },
+        { val: 'Python', label: 'Notebook series' },
+      ],
+      highlights: [
+        'Exploratory analysis and feature engineering on the Algerian Forest Fires dataset.',
+        'Separate experiments comparing Ridge Regression, Support Vector Regression, Logistic Regression, and SVC.',
+        'Visual diagnostics and correlation analysis built with Matplotlib and Seaborn.',
+      ],
+      stack: 'Python · pandas · NumPy · scikit-learn · Matplotlib · Seaborn · Jupyter',
+      link: 'https://github.com/manojsharma-clg',
+      linkLabel: 'View GitHub Profile',
+    },
+  };
+
+  const modal = document.getElementById('projectModal');
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalCat = document.getElementById('modalCat');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const closeModalBtn = document.getElementById('closeModal');
+
+  function openProject(key) {
+    const p = PROJECTS[key];
+    if (!p) return;
+
+    modalCat.textContent = p.cat;
+    modalTitle.textContent = p.title;
+    modalBody.replaceChildren();
+
+    const summary = document.createElement('p');
+    summary.textContent = p.summary;
+    modalBody.appendChild(summary);
+
+    const metricsGrid = document.createElement('div');
+    metricsGrid.className = 'modal-metrics';
+    p.metrics.forEach((m) => {
+      const box = document.createElement('div');
+      box.className = 'm-box';
+      const val = document.createElement('strong');
+      val.textContent = m.val;
+      const lbl = document.createElement('span');
+      lbl.textContent = m.label;
+      box.append(val, lbl);
+      metricsGrid.appendChild(box);
+    });
+    modalBody.appendChild(metricsGrid);
+
+    const h4 = document.createElement('h4');
+    h4.textContent = 'Key Highlights';
+    modalBody.appendChild(h4);
+
+    const ul = document.createElement('ul');
+    p.highlights.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+    modalBody.appendChild(ul);
+
+    const stackH = document.createElement('h4');
+    stackH.textContent = 'Stack';
+    const stackP = document.createElement('p');
+    stackP.textContent = p.stack;
+    modalBody.append(stackH, stackP);
+
+    const cta = document.createElement('a');
+    cta.href = p.link;
+    cta.target = '_blank';
+    cta.rel = 'noopener noreferrer';
+    cta.className = 'btn btn-primary';
+    cta.style.marginTop = '8px';
+    cta.textContent = `${p.linkLabel} ↗`;
+    modalBody.appendChild(cta);
+
+    modal.classList.remove('hidden');
+    modalBackdrop.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.add('hidden');
+    modalBackdrop.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  projectRows.forEach((row) => {
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      openProject(row.dataset.project);
+    });
+  });
+
+  document.querySelectorAll('[data-open]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openProject(btn.dataset.open);
+    });
+  });
+
+  closeModalBtn.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // Copy email
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const emailAddr = document.getElementById('emailAddress').textContent.trim();
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddr);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => (copyBtn.textContent = 'Copy'), 1800);
+    } catch {
+      copyBtn.textContent = 'Select & copy';
+      setTimeout(() => (copyBtn.textContent = 'Copy'), 2000);
+    }
+  });
+
+  // Contact form (opens pre-filled mailto link)
+  const contactForm = document.getElementById('contactForm');
+  const contactStatus = document.getElementById('contactStatus');
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = contactForm.elements.name.value.trim();
+    const email = contactForm.elements.email.value.trim();
+    const message = contactForm.elements.message.value.trim();
+
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || message.length < 5) {
+      contactStatus.className = 'form-note';
+      contactStatus.textContent = 'Please enter your name, a valid email, and a short message.';
+      return;
+    }
+
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+    window.location.href = `mailto:${emailAddr}?subject=${subject}&body=${body}`;
+
+    contactStatus.className = 'form-note ok';
+    contactStatus.textContent = 'Opening your email client with the message pre-filled.';
+  });
+})();

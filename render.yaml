@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: manoj-sharma-portfolio
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
