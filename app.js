@@ -358,4 +358,58 @@
       sendMsgBtn.textContent = 'Send Message';
     }
   });
+
+  // Back-to-top floating button visibility
+  const backTop = document.getElementById('backTop');
+  if (backTop) {
+    window.addEventListener(
+      'scroll',
+      () => backTop.classList.toggle('show', window.scrollY > 460),
+      { passive: true }
+    );
+  }
+
+  // Animated hero stat counters
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = Number(el.dataset.count);
+      const decimals = Number(el.dataset.decimals || 0);
+      const suffix = el.dataset.suffix || '';
+      const duration = 900;
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  // Cursor-following soft spotlight on cards
+  if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.project-card, .pillar, .stack-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+
+    // Subtle portrait tilt/parallax
+    const portrait = document.getElementById('portraitWrap');
+    if (portrait) {
+      portrait.addEventListener('pointermove', (e) => {
+        const r = portrait.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        portrait.style.transform = `perspective(900px) rotateY(${px * 5}deg) rotateX(${py * -4}deg)`;
+      });
+      portrait.addEventListener('pointerleave', () => {
+        portrait.style.transform = '';
+      });
+    }
+  }
 })();

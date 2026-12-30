@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body id="top">
+  <!-- Subtle Paper Grain Texture -->
+  <div class="grain" aria-hidden="true"></div>
+
   <!-- Scroll Progress Bar -->
   <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
@@ -54,6 +57,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-texture" aria-hidden="true"></div>
+      <div class="hero-aura" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="mono-kicker hero-in">
@@ -61,7 +65,7 @@
             Available for Internships &amp; Software Roles
           </p>
           <h1 class="hero-title hero-in">
-            Crafting <em>dependable</em> backends, practical ML &amp; clean web apps.
+            Crafting <em class="u-draw">dependable<svg viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 Q 55 2, 110 8 T 218 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></em> backends, practical ML &amp; clean web apps.
           </h1>
           <p class="hero-lead hero-in">
             Hey, I&rsquo;m <strong>Manoj Sharma</strong> — a developer working across <strong>Java &amp; Spring Boot</strong>, <strong>Python machine learning</strong>, and fast, readable <strong>HTML/CSS/JS</strong>. I like software that feels solid under the hood and effortless on screen.
@@ -78,12 +82,12 @@
 
           <div class="hero-stats hero-in">
             <div class="h-stat">
-              <strong>3</strong>
+              <strong data-count="3" data-decimals="0">3</strong>
               <span>Shipped Projects</span>
             </div>
             <div class="h-stat-sep" aria-hidden="true"></div>
             <div class="h-stat">
-              <strong>98.35%</strong>
+              <strong data-count="98.35" data-decimals="2" data-suffix="%">98.35%</strong>
               <span>Top ML Accuracy</span>
             </div>
             <div class="h-stat-sep" aria-hidden="true"></div>
@@ -94,8 +98,10 @@
           </div>
         </div>
 
-        <figure class="portrait-wrap hero-in">
+        <figure class="portrait-wrap hero-in" id="portraitWrap">
           <div class="portrait-offset" aria-hidden="true"></div>
+          <span class="crop-mark cm-tl" aria-hidden="true"></span>
+          <span class="crop-mark cm-br" aria-hidden="true"></span>
           <div class="portrait-box">
             <img src="assets/me.jpeg" alt="Manoj Sharma smiling outdoors under sunlit trees" />
           </div>
@@ -401,6 +407,11 @@
             I&rsquo;m open to internships, junior software roles, and interesting collaborations in backend development, machine learning, or web engineering.
           </p>
 
+          <p class="reply-hint">
+            <span class="status-dot" aria-hidden="true"></span>
+            Usually replies within 24 hours
+          </p>
+
           <div class="email-box">
             <a href="mailto:manojsharmaclg123@gmail.com" class="email-link" id="emailAddress">manojsharmaclg123@gmail.com</a>
             <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
@@ -463,6 +474,11 @@
 
   <!-- Toast -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Floating Back-to-Top Button -->
+  <a href="#top" class="back-top" id="backTop" aria-label="Back to top" title="Back to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  </a>
 
   <script src="app.js"></script>
 </body>
