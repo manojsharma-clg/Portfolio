@@ -18,6 +18,21 @@
   <!-- Scroll Progress Bar -->
   <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
+  <!-- Flying Paper Plane Overlay -->
+  <canvas class="plane-trail" id="planeTrail" aria-hidden="true"></canvas>
+  <div class="paper-plane" id="paperPlane" aria-hidden="true">
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Upper wing -->
+      <path d="M33 18L4 5.5L10.8 17.5L33 18Z" fill="var(--plane-light)" stroke="var(--plane-stroke)" stroke-width="1.25" stroke-linejoin="round" />
+      <!-- Lower wing -->
+      <path d="M33 18L4 30.5L10.8 18.5L33 18Z" fill="var(--plane-mid)" stroke="var(--plane-stroke)" stroke-width="1.25" stroke-linejoin="round" />
+      <!-- Center fold shadow -->
+      <path d="M33 18L10.8 17.5L12.6 22.4L33 18Z" fill="var(--plane-fold)" />
+      <!-- Accent nose stripe -->
+      <path d="M23.5 13.9L33 18L23.5 22.1" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+
   <!-- Minimal Sticky Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -60,10 +75,6 @@
       <div class="hero-aura" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="mono-kicker hero-in">
-            <span class="status-dot" aria-hidden="true"></span>
-            Available for Internships &amp; Software Roles
-          </p>
           <h1 class="hero-title hero-in">
             Crafting <em class="u-draw">dependable<svg viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 Q 55 2, 110 8 T 218 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></em> backends, practical ML &amp; clean web apps.
           </h1>

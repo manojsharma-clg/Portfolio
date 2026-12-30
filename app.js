@@ -411,5 +411,160 @@
         portrait.style.transform = '';
       });
     }
+
+    // Flying origami paper plane that follows the cursor & lands on click
+    const planeEl = document.getElementById('paperPlane');
+    const trailCanvas = document.getElementById('planeTrail');
+    if (planeEl && trailCanvas) {
+      const ctx = trailCanvas.getContext('2d');
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeTrail() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        trailCanvas.width = Math.floor(window.innerWidth * dpr);
+        trailCanvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeTrail();
+      window.addEventListener('resize', resizeTrail);
+
+      let started = false;
+      let landed = false;
+      let landingSpot = { x: 0, y: 0 };
+      let targetX = window.innerWidth * 0.65;
+      let targetY = window.innerHeight * 0.32;
+      let planeX = targetX;
+      let planeY = targetY;
+      let angle = -20 * (Math.PI / 180);
+      let scale = 1;
+      let lastTrailX = planeX;
+      let lastTrailY = planeY;
+      const trailPoints = [];
+
+      function normalizeAngle(rad) {
+        while (rad > Math.PI) rad -= Math.PI * 2;
+        while (rad < -Math.PI) rad += Math.PI * 2;
+        return rad;
+      }
+
+      function spawnRipple(x, y) {
+        const ring = document.createElement('span');
+        ring.className = 'plane-ripple';
+        ring.style.left = `${x}px`;
+        ring.style.top = `${y}px`;
+        document.body.appendChild(ring);
+        ring.addEventListener('animationend', () => ring.remove());
+      }
+
+      document.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        if (!started) {
+          started = true;
+          planeX = e.clientX - 42;
+          planeY = e.clientY + 26;
+          lastTrailX = planeX;
+          lastTrailY = planeY;
+          planeEl.classList.add('active');
+        }
+        // Take back off once cursor moves away from the landing spot
+        if (landed) {
+          const moved = Math.hypot(e.clientX - landingSpot.x, e.clientY - landingSpot.y);
+          if (moved > 14) {
+            landed = false;
+            planeEl.classList.remove('landed');
+          } else {
+            return;
+          }
+        }
+        // Slight offset behind/beside cursor so it never blocks hovering links
+        targetX = e.clientX + 26;
+        targetY = e.clientY - 18;
+      });
+
+      document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        if (!started) {
+          started = true;
+          planeEl.classList.add('active');
+        }
+        landed = true;
+        landingSpot = { x: e.clientX, y: e.clientY };
+        targetX = e.clientX;
+        targetY = e.clientY;
+        planeEl.classList.add('landed');
+        spawnRipple(e.clientX, e.clientY);
+      });
+
+      document.addEventListener('mouseleave', () => {
+        if (!landed) planeEl.classList.remove('active');
+      });
+
+      document.addEventListener('mouseenter', () => {
+        if (started) planeEl.classList.add('active');
+      });
+
+      function tickPlane() {
+        if (started) {
+          const dx = targetX - planeX;
+          const dy = targetY - planeY;
+          const dist = Math.hypot(dx, dy);
+          const ease = landed ? 0.16 : 0.085;
+
+          planeX += dx * ease;
+          planeY += dy * ease;
+
+          // Rotate smoothly along flight vector
+          if (dist > 1.2) {
+            const desiredAngle = Math.atan2(dy, dx);
+            angle += normalizeAngle(desiredAngle - angle) * 0.16;
+          }
+
+          // Scale down slightly as it settles onto the page
+          const targetScale = landed && dist < 16 ? 0.78 : Math.min(1.08, 0.94 + dist * 0.0012);
+          scale += (targetScale - scale) * 0.14;
+
+          // Gentle float bob when hovering mid-air
+          const bobY = landed && dist < 12 ? 0 : Math.sin(performance.now() * 0.005) * 2.2;
+
+          planeEl.style.transform = `translate3d(${planeX}px, ${planeY + bobY}px, 0) rotate(${angle}rad) scale(${scale})`;
+
+          // Emit soft contrail dots while moving
+          if (Math.hypot(planeX - lastTrailX, planeY - lastTrailY) > 10 && dist > 3) {
+            trailPoints.push({ x: planeX, y: planeY + bobY, life: 1 });
+            lastTrailX = planeX;
+            lastTrailY = planeY;
+            if (trailPoints.length > 34) trailPoints.shift();
+          }
+        }
+
+        // Draw fading dashed ink contrail
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        const strokeColor = isDark ? '124, 201, 166' : '23, 73, 56';
+
+        for (let i = trailPoints.length - 1; i >= 0; i--) {
+          const pt = trailPoints[i];
+          pt.life -= 0.024;
+          if (pt.life <= 0) {
+            trailPoints.splice(i, 1);
+            continue;
+          }
+          if (i > 0) {
+            const prev = trailPoints[i - 1];
+            ctx.beginPath();
+            ctx.moveTo(prev.x, prev.y);
+            ctx.lineTo(pt.x, pt.y);
+            ctx.strokeStyle = `rgba(${strokeColor}, ${pt.life * 0.34})`;
+            ctx.lineWidth = 1.6 * pt.life;
+            ctx.lineCap = 'round';
+            ctx.setLineDash([4, 6]);
+            ctx.stroke();
+          }
+        }
+
+        requestAnimationFrame(tickPlane);
+      }
+      requestAnimationFrame(tickPlane);
+    }
   }
 })();
