@@ -156,26 +156,6 @@
       link: 'https://github.com/manojsharma-clg',
       linkLabel: 'View GitHub Profile',
     },
-    registration: {
-      cat: 'Web Application · 2026',
-      title: 'Student Registration Portal',
-      summary:
-        'A straightforward academic admission portal built with plain HTML/CSS/JS and a zero-dependency Node.js backend, structured like a genuine university form and configured for one-click Render deployment.',
-      metrics: [
-        { val: '5 Sections', label: 'Student fields' },
-        { val: '0 Deps', label: 'Node.js built-ins' },
-        { val: 'Render', label: 'Blueprint ready' },
-      ],
-      highlights: [
-        'Collects personal, contact/address, academic (10th & 12th marks), guardian, and campus preferences.',
-        'Client- and server-side validation including duplicate email and roll number rejection.',
-        'Generates printable acknowledgement slips with unique Application IDs (STU-2026-XXXX).',
-        'Includes a searchable submitted-forms modal table and /healthz endpoint for Render.',
-      ],
-      stack: 'Node.js · REST API · HTML5 · CSS3 · Vanilla JS · Render',
-      link: 'https://github.com/manojsharma-clg/registration-form',
-      linkLabel: 'View Repository on GitHub',
-    },
     eda: {
       cat: 'Data Science & EDA · 2026',
       title: 'Forest Fire EDA & ML Modeling',
