@@ -412,33 +412,35 @@
       });
     }
 
-    // Flying origami paper plane that follows the cursor & lands on click
+    // Snappy zero-lag 2D origami paper plane that follows cursor & lands on click
     const planeEl = document.getElementById('paperPlane');
     const trailCanvas = document.getElementById('planeTrail');
     if (planeEl && trailCanvas) {
       const ctx = trailCanvas.getContext('2d');
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let dpr = 1;
 
       function resizeTrail() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         trailCanvas.width = Math.floor(window.innerWidth * dpr);
         trailCanvas.height = Math.floor(window.innerHeight * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       resizeTrail();
-      window.addEventListener('resize', resizeTrail);
+      window.addEventListener('resize', resizeTrail, { passive: true });
 
       let started = false;
       let landed = false;
       let landingSpot = { x: 0, y: 0 };
-      let targetX = window.innerWidth * 0.65;
-      let targetY = window.innerHeight * 0.32;
-      let planeX = targetX;
-      let planeY = targetY;
-      let angle = -20 * (Math.PI / 180);
+      let targetX = 0;
+      let targetY = 0;
+      let planeX = 0;
+      let planeY = 0;
+      let angle = -0.35;
       let scale = 1;
-      let lastTrailX = planeX;
-      let lastTrailY = planeY;
+      let lastTrailX = 0;
+      let lastTrailY = 0;
+      let lastTime = performance.now();
+      let dirtyTrail = false;
       const trailPoints = [];
 
       function normalizeAngle(rad) {
@@ -456,44 +458,54 @@
         ring.addEventListener('animationend', () => ring.remove());
       }
 
-      document.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        if (!started) {
-          started = true;
-          planeX = e.clientX - 42;
-          planeY = e.clientY + 26;
-          lastTrailX = planeX;
-          lastTrailY = planeY;
-          planeEl.classList.add('active');
-        }
-        // Take back off once cursor moves away from the landing spot
-        if (landed) {
-          const moved = Math.hypot(e.clientX - landingSpot.x, e.clientY - landingSpot.y);
-          if (moved > 14) {
-            landed = false;
-            planeEl.classList.remove('landed');
-          } else {
+      document.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType !== 'mouse') return;
+          if (!started) {
+            started = true;
+            planeX = e.clientX;
+            planeY = e.clientY;
+            targetX = e.clientX + 14;
+            targetY = e.clientY - 10;
+            lastTrailX = planeX;
+            lastTrailY = planeY;
+            planeEl.classList.add('active');
             return;
           }
-        }
-        // Slight offset behind/beside cursor so it never blocks hovering links
-        targetX = e.clientX + 26;
-        targetY = e.clientY - 18;
-      });
+          if (landed) {
+            if (Math.hypot(e.clientX - landingSpot.x, e.clientY - landingSpot.y) > 12) {
+              landed = false;
+              planeEl.classList.remove('landed');
+            } else {
+              return;
+            }
+          }
+          targetX = e.clientX + 14;
+          targetY = e.clientY - 10;
+        },
+        { passive: true }
+      );
 
-      document.addEventListener('pointerdown', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        if (!started) {
-          started = true;
-          planeEl.classList.add('active');
-        }
-        landed = true;
-        landingSpot = { x: e.clientX, y: e.clientY };
-        targetX = e.clientX;
-        targetY = e.clientY;
-        planeEl.classList.add('landed');
-        spawnRipple(e.clientX, e.clientY);
-      });
+      document.addEventListener(
+        'pointerdown',
+        (e) => {
+          if (e.pointerType !== 'mouse') return;
+          if (!started) {
+            started = true;
+            planeX = e.clientX;
+            planeY = e.clientY;
+            planeEl.classList.add('active');
+          }
+          landed = true;
+          landingSpot = { x: e.clientX, y: e.clientY };
+          targetX = e.clientX;
+          targetY = e.clientY;
+          planeEl.classList.add('landed');
+          spawnRipple(e.clientX, e.clientY);
+        },
+        { passive: true }
+      );
 
       document.addEventListener('mouseleave', () => {
         if (!landed) planeEl.classList.remove('active');
@@ -503,62 +515,65 @@
         if (started) planeEl.classList.add('active');
       });
 
-      function tickPlane() {
+      function tickPlane(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+
         if (started) {
           const dx = targetX - planeX;
           const dy = targetY - planeY;
           const dist = Math.hypot(dx, dy);
-          const ease = landed ? 0.16 : 0.085;
 
-          planeX += dx * ease;
-          planeY += dy * ease;
+          // Frame-rate independent snappy follow (zero lag at 60/120/144Hz)
+          const posFactor = 1 - Math.exp(-(landed ? 24 : 22) * dt);
+          planeX += dx * posFactor;
+          planeY += dy * posFactor;
 
-          // Rotate smoothly along flight vector
-          if (dist > 1.2) {
+          if (dist > 1.5) {
             const desiredAngle = Math.atan2(dy, dx);
-            angle += normalizeAngle(desiredAngle - angle) * 0.16;
+            const rotFactor = 1 - Math.exp(-26 * dt);
+            angle += normalizeAngle(desiredAngle - angle) * rotFactor;
           }
 
-          // Scale down slightly as it settles onto the page
-          const targetScale = landed && dist < 16 ? 0.78 : Math.min(1.08, 0.94 + dist * 0.0012);
-          scale += (targetScale - scale) * 0.14;
+          const targetScale = landed && dist < 10 ? 0.82 : 1;
+          scale += (targetScale - scale) * (1 - Math.exp(-18 * dt));
 
-          // Gentle float bob when hovering mid-air
-          const bobY = landed && dist < 12 ? 0 : Math.sin(performance.now() * 0.005) * 2.2;
+          planeEl.style.transform = `translate3d(${planeX.toFixed(1)}px, ${planeY.toFixed(1)}px, 0) rotate(${angle.toFixed(3)}rad) scale(${scale.toFixed(3)})`;
 
-          planeEl.style.transform = `translate3d(${planeX}px, ${planeY + bobY}px, 0) rotate(${angle}rad) scale(${scale})`;
-
-          // Emit soft contrail dots while moving
-          if (Math.hypot(planeX - lastTrailX, planeY - lastTrailY) > 10 && dist > 3) {
-            trailPoints.push({ x: planeX, y: planeY + bobY, life: 1 });
+          if (Math.hypot(planeX - lastTrailX, planeY - lastTrailY) > 12 && dist > 2) {
+            trailPoints.push({ x: planeX, y: planeY, life: 1 });
             lastTrailX = planeX;
             lastTrailY = planeY;
-            if (trailPoints.length > 34) trailPoints.shift();
+            if (trailPoints.length > 18) trailPoints.shift();
           }
         }
 
-        // Draw fading dashed ink contrail
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        const isDark = html.getAttribute('data-theme') === 'dark';
-        const strokeColor = isDark ? '124, 201, 166' : '23, 73, 56';
+        // Single-pass lightweight trail draw (clears only when active)
+        if (trailPoints.length > 0 || dirtyTrail) {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          const isDark = html.getAttribute('data-theme') === 'dark';
+          const rgb = isDark ? '124,201,166' : '23,73,56';
 
-        for (let i = trailPoints.length - 1; i >= 0; i--) {
-          const pt = trailPoints[i];
-          pt.life -= 0.024;
-          if (pt.life <= 0) {
-            trailPoints.splice(i, 1);
-            continue;
+          for (let i = trailPoints.length - 1; i >= 0; i--) {
+            trailPoints[i].life -= dt * 3.1;
+            if (trailPoints[i].life <= 0) trailPoints.splice(i, 1);
           }
-          if (i > 0) {
-            const prev = trailPoints[i - 1];
+
+          if (trailPoints.length > 1) {
             ctx.beginPath();
-            ctx.moveTo(prev.x, prev.y);
-            ctx.lineTo(pt.x, pt.y);
-            ctx.strokeStyle = `rgba(${strokeColor}, ${pt.life * 0.34})`;
-            ctx.lineWidth = 1.6 * pt.life;
+            ctx.moveTo(trailPoints[0].x, trailPoints[0].y);
+            for (let i = 1; i < trailPoints.length; i++) {
+              ctx.lineTo(trailPoints[i].x, trailPoints[i].y);
+            }
+            ctx.strokeStyle = `rgba(${rgb}, 0.28)`;
+            ctx.lineWidth = 1.6;
             ctx.lineCap = 'round';
-            ctx.setLineDash([4, 6]);
+            ctx.lineJoin = 'round';
+            ctx.setLineDash([4, 7]);
             ctx.stroke();
+            dirtyTrail = true;
+          } else {
+            dirtyTrail = false;
           }
         }
 

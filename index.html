@@ -21,15 +21,21 @@
   <!-- Flying Paper Plane Overlay -->
   <canvas class="plane-trail" id="planeTrail" aria-hidden="true"></canvas>
   <div class="paper-plane" id="paperPlane" aria-hidden="true">
-    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width="40" height="40" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Flat 2D ground shadow (zero GPU blur cost) -->
+      <path class="pp-shadow" d="M39 26L7 12L14 25L7 38L39 26Z" fill="rgba(17, 34, 27, 0.16)" />
       <!-- Upper wing -->
-      <path d="M33 18L4 5.5L10.8 17.5L33 18Z" fill="var(--plane-light)" stroke="var(--plane-stroke)" stroke-width="1.25" stroke-linejoin="round" />
+      <path d="M40 22L5 7L13.5 20.5L40 22Z" fill="var(--plane-top)" stroke="var(--plane-ink)" stroke-width="1.5" stroke-linejoin="round" />
       <!-- Lower wing -->
-      <path d="M33 18L4 30.5L10.8 18.5L33 18Z" fill="var(--plane-mid)" stroke="var(--plane-stroke)" stroke-width="1.25" stroke-linejoin="round" />
-      <!-- Center fold shadow -->
-      <path d="M33 18L10.8 17.5L12.6 22.4L33 18Z" fill="var(--plane-fold)" />
-      <!-- Accent nose stripe -->
-      <path d="M23.5 13.9L33 18L23.5 22.1" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M40 22L5 37L13.5 23.5L40 22Z" fill="var(--plane-side)" stroke="var(--plane-ink)" stroke-width="1.5" stroke-linejoin="round" />
+      <!-- Inner origami fold -->
+      <path d="M40 22L13.5 20.5L15.2 28L20.2 23.4L40 22Z" fill="var(--plane-fold)" stroke="var(--plane-ink)" stroke-width="1.2" stroke-linejoin="round" />
+      <!-- Crisp 2D stripe accent -->
+      <path d="M12.5 10.6L34.5 20L27.5 20.2L14.2 14.5L12.5 10.6Z" fill="var(--accent)" />
+      <!-- Crisp crease highlight -->
+      <path d="M13.5 20.5L39 22" stroke="var(--plane-ink)" stroke-width="1.15" stroke-linecap="round" />
+      <!-- Tiny tail tick -->
+      <path d="M8.5 32.5L12.8 25.5" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
     </svg>
   </div>
 

@@ -1755,19 +1755,19 @@ a { color: inherit; text-decoration: none; }
   color: #0e1311;
 }
 
-/* ===== Flying Origami Paper Plane ===== */
+/* ===== Flying 2D Origami Paper Plane (Zero-Lag) ===== */
 :root {
-  --plane-light: #fdfcf9;
-  --plane-mid: #e6e1d5;
-  --plane-fold: #c8c1b2;
-  --plane-stroke: #174938;
+  --plane-top: #ffffff;
+  --plane-side: #ede7d8;
+  --plane-fold: #b9ccc1;
+  --plane-ink: #173f32;
 }
 
 [data-theme="dark"] {
-  --plane-light: #f4efe5;
-  --plane-mid: #cfc8ba;
-  --plane-fold: #9f9688;
-  --plane-stroke: #141b18;
+  --plane-top: #f7f3ea;
+  --plane-side: #d8d1c2;
+  --plane-fold: #789a89;
+  --plane-ink: #12201a;
 }
 
 .plane-trail {
@@ -1783,25 +1783,35 @@ a { color: inherit; text-decoration: none; }
   position: fixed;
   top: 0;
   left: 0;
-  width: 34px;
-  height: 34px;
-  margin-left: -17px;
-  margin-top: -17px;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  margin-top: -20px;
   pointer-events: none;
   z-index: 95;
   opacity: 0;
-  transform-origin: center center;
-  will-change: transform, opacity;
-  filter: drop-shadow(0 12px 10px rgba(20, 26, 23, 0.22));
-  transition: opacity 0.35s ease, filter 0.3s ease;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  transition: opacity 0.2s ease;
+}
+
+.paper-plane svg {
+  display: block;
+}
+
+.paper-plane .pp-shadow {
+  transform: translate(2px, 4px);
+  transform-origin: center;
+  transition: transform 0.16s ease, opacity 0.16s ease;
 }
 
 .paper-plane.active {
   opacity: 1;
 }
 
-.paper-plane.landed {
-  filter: drop-shadow(0 2px 3px rgba(20, 26, 23, 0.32));
+.paper-plane.landed .pp-shadow {
+  transform: translate(0px, 1px);
+  opacity: 0.7;
 }
 
 .plane-ripple {
@@ -1814,16 +1824,16 @@ a { color: inherit; text-decoration: none; }
   border: 1.8px solid var(--accent);
   pointer-events: none;
   z-index: 93;
-  animation: planeRipple 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: planeRipple 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes planeRipple {
   0% {
-    transform: scale(0.6);
+    transform: scale(0.5);
     opacity: 0.9;
   }
   100% {
-    transform: scale(4.2);
+    transform: scale(3.6);
     opacity: 0;
   }
 }
