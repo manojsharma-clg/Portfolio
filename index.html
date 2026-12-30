@@ -411,21 +411,26 @@
           </div>
         </div>
 
-        <form id="contactForm" class="contact-form reveal" novalidate>
+        <form id="contactForm" class="contact-form reveal" action="https://formsubmit.co/manojsharmaclg123@gmail.com" method="POST" novalidate>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
           <div class="field">
             <label for="cName">Your Name</label>
-            <input id="cName" name="name" type="text" placeholder="Jane Doe" required />
+            <input id="cName" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required />
           </div>
           <div class="field">
             <label for="cEmail">Email Address</label>
-            <input id="cEmail" name="email" type="email" placeholder="jane@example.com" required />
+            <input id="cEmail" name="email" type="email" placeholder="jane@example.com" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="cSubject">Subject</label>
+            <input id="cSubject" name="subject" type="text" placeholder="Internship opportunity, collaboration..." maxlength="120" />
           </div>
           <div class="field">
             <label for="cMessage">Message</label>
-            <textarea id="cMessage" name="message" rows="4" placeholder="Tell me about the role or idea..." required></textarea>
+            <textarea id="cMessage" name="message" rows="4" placeholder="Write your message here..." required></textarea>
           </div>
           <p class="form-note" id="contactStatus" aria-live="polite"></p>
-          <button type="submit" class="btn btn-accent btn-full">Send via Email App &#8599;</button>
+          <button type="submit" class="btn btn-accent btn-full" id="sendMsgBtn">Send Message</button>
         </form>
       </div>
     </section>

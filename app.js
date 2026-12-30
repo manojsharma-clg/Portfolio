@@ -289,28 +289,73 @@
     }
   });
 
-  // Contact form
+  // Direct contact form (sends straight to email via FormSubmit AJAX)
   const contactForm = document.getElementById('contactForm');
   const contactStatus = document.getElementById('contactStatus');
+  const sendMsgBtn = document.getElementById('sendMsgBtn');
 
-  contactForm.addEventListener('submit', (e) => {
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = contactForm.elements.name.value.trim();
     const email = contactForm.elements.email.value.trim();
+    const subject = contactForm.elements.subject.value.trim() || `Portfolio message from ${name}`;
     const message = contactForm.elements.message.value.trim();
+    const honey = contactForm.elements._honey.value;
+
+    if (honey) return;
 
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || message.length < 5) {
       contactStatus.className = 'form-note';
-      contactStatus.textContent = 'Please enter your name, a valid email, and a short message.';
+      contactStatus.textContent = 'Please enter your name, a valid email, and a message (at least 5 characters).';
       return;
     }
 
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:${emailAddr}?subject=${subject}&body=${body}`;
+    if (window.location.protocol === 'file:') {
+      contactStatus.className = 'form-note';
+      contactStatus.textContent = `Direct send works once hosted (or via localhost). Until then, email ${emailAddr}.`;
+      return;
+    }
 
-    contactStatus.className = 'form-note ok';
-    contactStatus.textContent = 'Opening your email app with the message pre-filled.';
-    showToast('Ready to send in your email app');
+    sendMsgBtn.disabled = true;
+    sendMsgBtn.textContent = 'Sending...';
+    contactStatus.className = 'form-note';
+    contactStatus.textContent = '';
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(emailAddr)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          _replyto: email,
+          _subject: subject,
+          message,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Unable to send message right now.');
+      }
+
+      contactForm.reset();
+      contactStatus.className = 'form-note ok';
+      contactStatus.textContent = "Message sent! Thanks for reaching out — I'll reply soon.";
+      showToast('Message sent successfully');
+    } catch (err) {
+      contactStatus.className = 'form-note';
+      contactStatus.textContent = err.message
+        ? `${err.message} You can also email ${emailAddr} directly.`
+        : `Could not send right now. Please email ${emailAddr} directly.`;
+    } finally {
+      sendMsgBtn.disabled = false;
+      sendMsgBtn.textContent = 'Send Message';
+    }
   });
 })();
