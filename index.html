@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173f32'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f6f4ee' font-family='Georgia,serif' font-size='16' font-weight='700'%3EMS%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23174938'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e47350'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body id="top">
@@ -19,7 +19,6 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#top" class="wordmark">
-        <span class="monogram" aria-hidden="true">MS</span>
         <span>Manoj Sharma<span class="dot">.</span></span>
       </a>
 
@@ -96,19 +95,6 @@
         </div>
 
         <figure class="portrait-wrap hero-in">
-          <!-- Rotating Stamp -->
-          <div class="stamp-badge" aria-hidden="true">
-            <svg viewBox="0 0 120 120" width="96" height="96">
-              <defs>
-                <path id="stampCircle" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
-              </defs>
-              <text font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="2.2" fill="currentColor">
-                <textPath href="#stampCircle">OPEN TO WORK &bull; 2026 &bull; DEVELOPER &bull;</textPath>
-              </text>
-            </svg>
-            <span class="stamp-center">&#10022;</span>
-          </div>
-
           <div class="portrait-offset" aria-hidden="true"></div>
           <div class="portrait-box">
             <img src="assets/me.jpeg" alt="Manoj Sharma smiling outdoors under sunlit trees" />
@@ -120,7 +106,6 @@
               <strong>Manoj Sharma</strong>
               <span>Backend &middot; ML &middot; Web Dev</span>
             </div>
-            <span class="portrait-pill">India</span>
           </figcaption>
         </figure>
       </div>
@@ -169,50 +154,7 @@
         </div>
 
         <div class="project-grid" id="projectsList">
-          <!-- Card 1: UniFilm -->
-          <article class="project-card reveal" data-category="fullstack" data-project="unifilm" tabindex="0">
-            <div class="card-art art-unifilm" aria-hidden="true">
-              <div class="ticket-stub">
-                <div class="ticket-top">
-                  <span>UNIFILM &middot; CLUB PASS</span>
-                  <span>NO. 042</span>
-                </div>
-                <div class="ticket-title">Monthly Screening Vote</div>
-                <div class="ticket-meta">
-                  <span>SPRING BOOT 4</span>
-                  <span>TMDB</span>
-                  <span>POSTGRES</span>
-                </div>
-              </div>
-              <div class="sprockets">
-                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
-            </div>
-
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="card-num">01</span>
-                <span class="card-cat">Full-Stack Web App</span>
-                <span class="card-year">2026</span>
-              </div>
-              <h3 class="card-title">UniFilm</h3>
-              <p class="card-desc">
-                University film club platform for movie discovery, watchlists, verdict-sorted reviews, and monthly screening votes — with Letterboxd &amp; MyAnimeList imports.
-              </p>
-              <div class="tag-row">
-                <span>Spring Boot 4</span>
-                <span>PostgreSQL</span>
-                <span>Thymeleaf</span>
-                <span>Docker</span>
-              </div>
-              <div class="card-foot">
-                <span class="card-stat">BCrypt auth &middot; H2 test suite</span>
-                <button type="button" class="view-link" data-open="unifilm">Case study &#8599;</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2: SMS/Email Spam Detector -->
+          <!-- Card 1: SMS/Email Spam Detector -->
           <article class="project-card reveal" data-category="ml" data-project="spam" tabindex="0">
             <div class="card-art art-spam" aria-hidden="true">
               <div class="metric-panel">
@@ -241,7 +183,7 @@
 
             <div class="card-body">
               <div class="card-meta">
-                <span class="card-num">02</span>
+                <span class="card-num">01</span>
                 <span class="card-cat">Machine Learning &amp; NLP</span>
                 <span class="card-year">2026</span>
               </div>
@@ -262,7 +204,7 @@
             </div>
           </article>
 
-          <!-- Card 3: Forest Fire EDA & ML -->
+          <!-- Card 2: Forest Fire EDA & ML -->
           <article class="project-card reveal" data-category="ml" data-project="eda" tabindex="0">
             <div class="card-art art-eda" aria-hidden="true">
               <svg class="curve-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -282,7 +224,7 @@
 
             <div class="card-body">
               <div class="card-meta">
-                <span class="card-num">03</span>
+                <span class="card-num">02</span>
                 <span class="card-cat">Data Science &amp; EDA</span>
                 <span class="card-year">2026</span>
               </div>
@@ -299,6 +241,49 @@
               <div class="card-foot">
                 <span class="card-stat">5+ Jupyter notebooks</span>
                 <button type="button" class="view-link" data-open="eda">Case study &#8599;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: UniFilm -->
+          <article class="project-card reveal" data-category="fullstack" data-project="unifilm" tabindex="0">
+            <div class="card-art art-unifilm" aria-hidden="true">
+              <div class="ticket-stub">
+                <div class="ticket-top">
+                  <span>UNIFILM &middot; CLUB PASS</span>
+                  <span>NO. 042</span>
+                </div>
+                <div class="ticket-title">Monthly Screening Vote</div>
+                <div class="ticket-meta">
+                  <span>SPRING BOOT 4</span>
+                  <span>TMDB</span>
+                  <span>POSTGRES</span>
+                </div>
+              </div>
+              <div class="sprockets">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-num">03</span>
+                <span class="card-cat">Full-Stack Web App</span>
+                <span class="card-year">2026</span>
+              </div>
+              <h3 class="card-title">UniFilm</h3>
+              <p class="card-desc">
+                University film club platform for movie discovery, watchlists, verdict-sorted reviews, and monthly screening votes — with Letterboxd &amp; MyAnimeList imports.
+              </p>
+              <div class="tag-row">
+                <span>Spring Boot 4</span>
+                <span>PostgreSQL</span>
+                <span>Thymeleaf</span>
+                <span>Docker</span>
+              </div>
+              <div class="card-foot">
+                <span class="card-stat">BCrypt auth &middot; H2 test suite</span>
+                <button type="button" class="view-link" data-open="unifilm">Case study &#8599;</button>
               </div>
             </div>
           </article>
