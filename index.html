@@ -3,18 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manoj Sharma — Developer Portfolio</title>
-  <meta name="description" content="Portfolio of Manoj Sharma — building backend services with Java & Spring Boot, machine learning pipelines in Python, and clean web interfaces." />
+  <title>Manoj Sharma — Software Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Manoj Sharma — building reliable backends with Java & Spring Boot, practical machine learning in Python, and clean web applications." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173f32'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f6f4ee' font-family='Georgia,serif' font-size='16' font-weight='700'%3EMS%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body id="top">
+  <!-- Scroll Progress Bar -->
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
   <!-- Minimal Sticky Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="wordmark">Manoj Sharma<span class="dot">.</span></a>
+      <a href="#top" class="wordmark">
+        <span class="monogram" aria-hidden="true">MS</span>
+        <span>Manoj Sharma<span class="dot">.</span></span>
+      </a>
 
       <nav class="nav" id="mainNav" aria-label="Primary navigation">
         <a href="#work" class="nav-link">Work</a>
@@ -28,6 +35,7 @@
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
+        <a href="#contact" class="header-cta">Let&rsquo;s talk</a>
         <button type="button" class="menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
           <span></span>
           <span></span>
@@ -46,56 +54,101 @@
   <main>
     <!-- Hero -->
     <section class="hero">
+      <div class="hero-texture" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <p class="mono-kicker">
+        <div class="hero-copy">
+          <p class="mono-kicker hero-in">
             <span class="status-dot" aria-hidden="true"></span>
-            Available for Internships &amp; Collaborations
+            Available for Internships &amp; Software Roles
           </p>
-          <h1 class="hero-title">
-            Building <em>reliable</em> backends, practical ML, and quiet web interfaces.
+          <h1 class="hero-title hero-in">
+            Crafting <em>dependable</em> backends, practical ML &amp; clean web apps.
           </h1>
-          <p class="hero-lead">
-            I&rsquo;m Manoj Sharma, a software developer working across <strong>Java &amp; Spring Boot</strong>, <strong>Python machine learning</strong>, and clean <strong>HTML/CSS/JS</strong>. I prefer durable architecture and honest design over hype.
+          <p class="hero-lead hero-in">
+            Hey, I&rsquo;m <strong>Manoj Sharma</strong> — a developer working across <strong>Java &amp; Spring Boot</strong>, <strong>Python machine learning</strong>, and fast, readable <strong>HTML/CSS/JS</strong>. I like software that feels solid under the hood and effortless on screen.
           </p>
-          <div class="hero-actions">
+
+          <div class="hero-actions hero-in">
             <a href="#work" class="btn btn-primary">
-              <span>Selected Work</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <span>Explore Selected Work</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
             <a href="https://github.com/manojsharma-clg" target="_blank" rel="noopener noreferrer" class="text-link">GitHub &#8599;</a>
+          </div>
+
+          <div class="hero-stats hero-in">
+            <div class="h-stat">
+              <strong>4+</strong>
+              <span>Shipped Projects</span>
+            </div>
+            <div class="h-stat-sep" aria-hidden="true"></div>
+            <div class="h-stat">
+              <strong>98.35%</strong>
+              <span>Top ML Accuracy</span>
+            </div>
+            <div class="h-stat-sep" aria-hidden="true"></div>
+            <div class="h-stat">
+              <strong>Java &middot; Py</strong>
+              <span>Primary Stack</span>
+            </div>
           </div>
         </div>
 
-        <figure class="portrait-frame reveal">
+        <figure class="portrait-wrap hero-in">
+          <!-- Rotating Stamp -->
+          <div class="stamp-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="96" height="96">
+              <defs>
+                <path id="stampCircle" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="2.2" fill="currentColor">
+                <textPath href="#stampCircle">OPEN TO WORK &bull; 2026 &bull; DEVELOPER &bull;</textPath>
+              </text>
+            </svg>
+            <span class="stamp-center">&#10022;</span>
+          </div>
+
           <div class="portrait-offset" aria-hidden="true"></div>
           <div class="portrait-box">
-            <img src="assets/me.jpeg" alt="Portrait of Manoj Sharma" />
+            <img src="assets/me.jpeg" alt="Manoj Sharma smiling outdoors under sunlit trees" />
           </div>
-          <figcaption class="portrait-caption">
-            <span>MANOJ SHARMA</span>
-            <span>INDIA &middot; 2026</span>
+
+          <!-- Floating Profile Tag -->
+          <figcaption class="portrait-card">
+            <div>
+              <strong>Manoj Sharma</strong>
+              <span>Backend &middot; ML &middot; Web Dev</span>
+            </div>
+            <span class="portrait-pill">India</span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Quick Facts Strip -->
-    <div class="facts-strip">
-      <div class="container facts-grid">
-        <div class="fact">
-          <span class="fact-k">Core Stack</span>
-          <span class="fact-v">Java &middot; Spring Boot &middot; Python &middot; Node.js</span>
-        </div>
-        <div class="fact">
-          <span class="fact-k">Focus Areas</span>
-          <span class="fact-v">Backend Systems &middot; Applied ML &middot; Web Apps</span>
-        </div>
-        <div class="fact">
-          <span class="fact-k">Databases</span>
-          <span class="fact-v">PostgreSQL &middot; H2 &middot; SQL</span>
-        </div>
+    <!-- Subtle Typographic Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Java</span><em>&#9670;</em>
+        <span>Spring Boot 4</span><em>&#9670;</em>
+        <span>PostgreSQL</span><em>&#9670;</em>
+        <span>Python</span><em>&#9670;</em>
+        <span>scikit-learn</span><em>&#9670;</em>
+        <span>Node.js</span><em>&#9670;</em>
+        <span>Docker</span><em>&#9670;</em>
+        <span>Thymeleaf</span><em>&#9670;</em>
+        <span>REST APIs</span><em>&#9670;</em>
+        <span>Git &amp; GitHub</span><em>&#9670;</em>
+        <span>Java</span><em>&#9670;</em>
+        <span>Spring Boot 4</span><em>&#9670;</em>
+        <span>PostgreSQL</span><em>&#9670;</em>
+        <span>Python</span><em>&#9670;</em>
+        <span>scikit-learn</span><em>&#9670;</em>
+        <span>Node.js</span><em>&#9670;</em>
+        <span>Docker</span><em>&#9670;</em>
+        <span>Thymeleaf</span><em>&#9670;</em>
+        <span>REST APIs</span><em>&#9670;</em>
+        <span>Git &amp; GitHub</span><em>&#9670;</em>
       </div>
     </div>
 
@@ -105,91 +158,138 @@
         <div class="section-head reveal">
           <div>
             <p class="mono-label">01 / Selected Work</p>
-            <h2 class="section-title">Things I&rsquo;ve <em>built</em></h2>
+            <h2 class="section-title">Featured <em>projects</em></h2>
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Filter projects">
-            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
-            <button type="button" class="filter-btn" data-filter="ml" role="tab" aria-selected="false">ML &amp; Data</button>
-            <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web</button>
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All <span>4</span></button>
+            <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack <span>1</span></button>
+            <button type="button" class="filter-btn" data-filter="ml" role="tab" aria-selected="false">ML &amp; Data <span>2</span></button>
+            <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web <span>1</span></button>
           </div>
         </div>
 
-        <div class="projects-list" id="projectsList">
-          <!-- Project 1: UniFilm -->
-          <article class="project-row reveal" data-category="fullstack" data-project="unifilm">
-            <div class="project-num">01</div>
-            <div class="project-main">
-              <div class="project-top">
-                <span class="project-cat">Full-Stack Web App</span>
-                <span class="project-year">2026</span>
+        <div class="project-grid" id="projectsList">
+          <!-- Card 1: UniFilm -->
+          <article class="project-card reveal" data-category="fullstack" data-project="unifilm" tabindex="0">
+            <div class="card-art art-unifilm" aria-hidden="true">
+              <div class="ticket-stub">
+                <div class="ticket-top">
+                  <span>UNIFILM &middot; CLUB PASS</span>
+                  <span>NO. 042</span>
+                </div>
+                <div class="ticket-title">Monthly Screening Vote</div>
+                <div class="ticket-meta">
+                  <span>SPRING BOOT 4</span>
+                  <span>TMDB</span>
+                  <span>POSTGRES</span>
+                </div>
               </div>
-              <h3 class="project-title">UniFilm</h3>
-              <p class="project-desc">
-                A university film club platform for movie discovery, personal watchlists, categorized reviews, and monthly screening votes — with live Letterboxd and MyAnimeList list imports.
+              <div class="sprockets">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-num">01</span>
+                <span class="card-cat">Full-Stack Web App</span>
+                <span class="card-year">2026</span>
+              </div>
+              <h3 class="card-title">UniFilm</h3>
+              <p class="card-desc">
+                University film club platform for movie discovery, watchlists, verdict-sorted reviews, and monthly screening votes — with Letterboxd &amp; MyAnimeList imports.
               </p>
               <div class="tag-row">
                 <span>Spring Boot 4</span>
                 <span>PostgreSQL</span>
                 <span>Thymeleaf</span>
-                <span>TMDB API</span>
                 <span>Docker</span>
               </div>
-            </div>
-            <div class="project-side">
-              <div class="project-metric">
-                <strong>BCrypt + H2</strong>
-                <span>Auth &amp; test suite</span>
+              <div class="card-foot">
+                <span class="card-stat">BCrypt auth &middot; H2 test suite</span>
+                <button type="button" class="view-link" data-open="unifilm">Case study &#8599;</button>
               </div>
-              <button type="button" class="view-btn" data-open="unifilm">
-                Read details <span aria-hidden="true">&#8599;</span>
-              </button>
             </div>
           </article>
 
-          <!-- Project 2: SMS/Email Spam Detector -->
-          <article class="project-row reveal" data-category="ml" data-project="spam">
-            <div class="project-num">02</div>
-            <div class="project-main">
-              <div class="project-top">
-                <span class="project-cat">Machine Learning &amp; NLP</span>
-                <span class="project-year">2026</span>
+          <!-- Card 2: SMS/Email Spam Detector -->
+          <article class="project-card reveal" data-category="ml" data-project="spam" tabindex="0">
+            <div class="card-art art-spam" aria-hidden="true">
+              <div class="metric-panel">
+                <div class="mp-head">
+                  <span>MODEL BENCHMARK</span>
+                  <span>5,158 MSGS</span>
+                </div>
+                <div class="mp-row">
+                  <span>LogReg</span>
+                  <div class="mp-bar"><i style="width:98.3%"></i></div>
+                  <strong>98.35%</strong>
+                </div>
+                <div class="mp-row">
+                  <span>LinearSVC</span>
+                  <div class="mp-bar"><i style="width:98.1%"></i></div>
+                  <strong>98.16%</strong>
+                </div>
+                <div class="mp-row">
+                  <span>MultiNB</span>
+                  <div class="mp-bar"><i style="width:98.1%"></i></div>
+                  <strong>98.16%</strong>
+                </div>
+                <div class="mp-foot">ROC-AUC: 0.9917 &middot; F1: 0.9344</div>
               </div>
-              <h3 class="project-title">SMS / Email Spam Detector</h3>
-              <p class="project-desc">
-                End-to-end text classification pipeline comparing Logistic Regression, Calibrated Linear SVC, and Multinomial Naive Bayes on the deduplicated UCI SMS Spam Collection with CLI inference and unit tests.
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-num">02</span>
+                <span class="card-cat">Machine Learning &amp; NLP</span>
+                <span class="card-year">2026</span>
+              </div>
+              <h3 class="card-title">SMS / Email Spam Detector</h3>
+              <p class="card-desc">
+                TF-IDF classification pipeline comparing Logistic Regression, Calibrated Linear SVC, and Multinomial Naive Bayes with deduplicated splits, CLI predictor, and unit tests.
               </p>
               <div class="tag-row">
                 <span>Python</span>
                 <span>scikit-learn</span>
                 <span>TF-IDF</span>
-                <span>Jupyter</span>
                 <span>unittest</span>
               </div>
-            </div>
-            <div class="project-side">
-              <div class="project-metric">
-                <strong>98.35%</strong>
-                <span>Test accuracy &middot; 0.9917 AUC</span>
+              <div class="card-foot">
+                <span class="card-stat">98.35% accuracy &middot; 0.9917 AUC</span>
+                <button type="button" class="view-link" data-open="spam">Case study &#8599;</button>
               </div>
-              <button type="button" class="view-btn" data-open="spam">
-                Read details <span aria-hidden="true">&#8599;</span>
-              </button>
             </div>
           </article>
 
-          <!-- Project 3: Student Registration Portal -->
-          <article class="project-row reveal" data-category="web" data-project="registration">
-            <div class="project-num">03</div>
-            <div class="project-main">
-              <div class="project-top">
-                <span class="project-cat">Web Application</span>
-                <span class="project-year">2026</span>
+          <!-- Card 3: Student Registration Portal -->
+          <article class="project-card reveal" data-category="web" data-project="registration" tabindex="0">
+            <div class="card-art art-reg" aria-hidden="true">
+              <div class="slip-preview">
+                <div class="slip-bar"></div>
+                <div class="slip-head">
+                  <span>STUDENT PORTAL</span>
+                  <strong>STU-2026-4812</strong>
+                </div>
+                <div class="slip-lines">
+                  <i></i><i class="w-80"></i><i class="w-60"></i>
+                </div>
+                <div class="slip-chips">
+                  <span>Personal</span><span>Academic</span><span>Receipt</span>
+                </div>
               </div>
-              <h3 class="project-title">Student Registration Portal</h3>
-              <p class="project-desc">
-                Zero-dependency Node.js admission portal featuring a 5-section student form, duplicate email &amp; roll number checks, printable acknowledgement slips, and a searchable records table configured for Render.
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-num">03</span>
+                <span class="card-cat">Web Application</span>
+                <span class="card-year">2026</span>
+              </div>
+              <h3 class="card-title">Student Registration Portal</h3>
+              <p class="card-desc">
+                Zero-dependency Node.js admission form collecting complete academic &amp; guardian details, with duplicate checks, printable receipts, searchable table, and Render config.
               </p>
               <div class="tag-row">
                 <span>Node.js</span>
@@ -197,45 +297,51 @@
                 <span>HTML / CSS / JS</span>
                 <span>Render</span>
               </div>
-            </div>
-            <div class="project-side">
-              <div class="project-metric">
-                <strong>Zero deps</strong>
-                <span>Print-ready receipts</span>
+              <div class="card-foot">
+                <span class="card-stat">5 sections &middot; Print-ready slip</span>
+                <button type="button" class="view-link" data-open="registration">Case study &#8599;</button>
               </div>
-              <button type="button" class="view-btn" data-open="registration">
-                Read details <span aria-hidden="true">&#8599;</span>
-              </button>
             </div>
           </article>
 
-          <!-- Project 4: Algerian Forest EDA & ML Studies -->
-          <article class="project-row reveal" data-category="ml" data-project="eda">
-            <div class="project-num">04</div>
-            <div class="project-main">
-              <div class="project-top">
-                <span class="project-cat">Data Science &amp; EDA</span>
-                <span class="project-year">2026</span>
+          <!-- Card 4: Forest Fire EDA & ML -->
+          <article class="project-card reveal" data-category="ml" data-project="eda" tabindex="0">
+            <div class="card-art art-eda" aria-hidden="true">
+              <svg class="curve-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="rgba(255,255,255,0.12)" stroke-width="1">
+                  <line x1="20" y1="30" x2="340" y2="30" />
+                  <line x1="20" y1="70" x2="340" y2="70" />
+                  <line x1="20" y1="110" x2="340" y2="110" />
+                </g>
+                <path d="M20 120 C75 112, 100 68, 155 74 C210 80, 235 34, 290 42 C315 46, 330 28, 340 24" stroke="#8fd3b6" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M20 120 C75 112, 100 68, 155 74 C210 80, 235 34, 290 42 C315 46, 330 28, 340 24 L340 132 L20 132 Z" fill="rgba(143,211,182,0.14)" />
+                <path d="M20 125 Q120 98 205 62 T340 28" stroke="#e48063" stroke-width="1.8" stroke-dasharray="5 5" />
+                <circle cx="155" cy="74" r="4.5" fill="#f6f4ee" />
+                <circle cx="290" cy="42" r="4.5" fill="#f6f4ee" />
+              </svg>
+              <span class="eda-label">EDA &middot; RIDGE &middot; SVR &middot; SVC</span>
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-num">04</span>
+                <span class="card-cat">Data Science &amp; EDA</span>
+                <span class="card-year">2026</span>
               </div>
-              <h3 class="project-title">Forest Fire EDA &amp; ML Modeling</h3>
-              <p class="project-desc">
-                Exploratory data analysis and feature engineering on the Algerian Forest Fires dataset alongside comparative notebooks covering Ridge Regression, Logistic Regression, SVR, and Support Vector Classification.
+              <h3 class="card-title">Forest Fire EDA &amp; ML Modeling</h3>
+              <p class="card-desc">
+                Exploratory analysis and feature engineering on the Algerian Forest Fires dataset alongside comparative notebooks for Ridge Regression, Logistic Regression, SVR, and SVC.
               </p>
               <div class="tag-row">
                 <span>Python</span>
                 <span>pandas</span>
                 <span>seaborn</span>
-                <span>Ridge / SVR / SVC</span>
+                <span>Ridge / SVR</span>
               </div>
-            </div>
-            <div class="project-side">
-              <div class="project-metric">
-                <strong>5+ Notebooks</strong>
-                <span>EDA to evaluation</span>
+              <div class="card-foot">
+                <span class="card-stat">5+ Jupyter notebooks</span>
+                <button type="button" class="view-link" data-open="eda">Case study &#8599;</button>
               </div>
-              <button type="button" class="view-btn" data-open="eda">
-                Read details <span aria-hidden="true">&#8599;</span>
-              </button>
             </div>
           </article>
         </div>
@@ -247,35 +353,46 @@
       <div class="container">
         <div class="about-grid">
           <div class="reveal">
-            <p class="mono-label">02 / About</p>
-            <h2 class="section-title">Thoughtful code,<br /><em>built to last.</em></h2>
+            <p class="mono-label">02 / About Me</p>
+            <h2 class="section-title">Practical engineering,<br /><em>thoughtful</em> craft.</h2>
           </div>
 
           <div class="about-copy reveal">
             <p>
-              I enjoy taking an idea from a blank directory to a working, tested application. On the backend, I work with <strong>Java and Spring Boot</strong> backed by PostgreSQL; on the data side, I build reproducible <strong>Python &amp; scikit-learn</strong> workflows with clear evaluation metrics and deduplicated splits.
+              I like building software from the ground up — designing the database schema, writing clean backend logic, wiring up tests, and shipping a calm, responsive frontend that respects the user&rsquo;s time.
             </p>
             <p>
-              On the frontend, I lean toward plain, fast HTML, CSS, and JavaScript — clean typography, real usability, and minimal clutter.
+              Right now I spend most of my time with <strong>Java &amp; Spring Boot</strong>, <strong>PostgreSQL</strong>, and <strong>Python ML pipelines</strong>, exploring how solid backend systems and honest data science fit together in real products.
             </p>
           </div>
         </div>
 
         <div class="pillars-grid reveal">
           <div class="pillar">
-            <span class="pillar-num">01</span>
-            <h3>Backend Engineering</h3>
-            <p>Structured REST APIs, relational data modeling with PostgreSQL, secure password hashing, Docker packaging, and automated H2/unit tests.</p>
+            <div class="pillar-top">
+              <span class="pillar-num">01</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="1"/><rect x="2" y="14" width="20" height="7" rx="1"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
+            </div>
+            <h3>Backend Systems</h3>
+            <p>Clean REST APIs, relational modeling with PostgreSQL, secure authentication (BCrypt / scrypt), Docker builds, and automated tests.</p>
           </div>
+
           <div class="pillar">
-            <span class="pillar-num">02</span>
-            <h3>Applied Machine Learning</h3>
-            <p>Careful EDA, leakage-free train/test splits, TF-IDF NLP pipelines, cross-validated model comparisons, and serialized inference CLIs.</p>
+            <div class="pillar-top">
+              <span class="pillar-num">02</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+            </div>
+            <h3>Applied ML &amp; NLP</h3>
+            <p>Deduplicated datasets, leakage-free validation splits, TF-IDF text classifiers, clear metric tables, and CLI inference scripts.</p>
           </div>
+
           <div class="pillar">
-            <span class="pillar-num">03</span>
-            <h3>Plain, Durable Web UI</h3>
-            <p>Responsive, accessible pages built with strong visual hierarchy, semantic markup, and fast load times — without unnecessary framework bloat.</p>
+            <div class="pillar-top">
+              <span class="pillar-num">03</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+            </div>
+            <h3>Clean Web Interfaces</h3>
+            <p>Semantic HTML, crisp typography, responsive layouts, accessible controls, and fast zero-bloat vanilla JavaScript.</p>
           </div>
         </div>
       </div>
@@ -286,69 +403,99 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="mono-label">03 / Technical Stack</p>
-            <h2 class="section-title">Tools I work <em>with</em></h2>
+            <p class="mono-label">03 / Toolkit</p>
+            <h2 class="section-title">Languages &amp; <em>tools</em></h2>
           </div>
         </div>
 
-        <div class="stack-table reveal">
-          <div class="stack-row">
+        <div class="stack-grid reveal">
+          <div class="stack-card">
             <span class="stack-cat">Languages</span>
-            <div class="stack-items">Java &middot; Python &middot; JavaScript &middot; C++ &middot; SQL &middot; HTML &middot; CSS</div>
+            <ul>
+              <li>Java</li>
+              <li>Python</li>
+              <li>JavaScript</li>
+              <li>C++</li>
+              <li>SQL</li>
+              <li>HTML / CSS</li>
+            </ul>
           </div>
-          <div class="stack-row">
+
+          <div class="stack-card">
             <span class="stack-cat">Backend &amp; Data</span>
-            <div class="stack-items">Spring Boot 4 &middot; Node.js &middot; Thymeleaf &middot; PostgreSQL &middot; H2 &middot; REST APIs &middot; BCrypt</div>
+            <ul>
+              <li>Spring Boot 4</li>
+              <li>Node.js</li>
+              <li>Thymeleaf</li>
+              <li>PostgreSQL</li>
+              <li>H2 Database</li>
+              <li>REST APIs</li>
+            </ul>
           </div>
-          <div class="stack-row">
+
+          <div class="stack-card">
             <span class="stack-cat">ML &amp; Analytics</span>
-            <div class="stack-items">scikit-learn &middot; pandas &middot; NumPy &middot; Matplotlib &middot; Seaborn &middot; Jupyter &middot; TF-IDF</div>
+            <ul>
+              <li>scikit-learn</li>
+              <li>pandas</li>
+              <li>NumPy</li>
+              <li>TF-IDF / NLP</li>
+              <li>Matplotlib</li>
+              <li>Seaborn</li>
+            </ul>
           </div>
-          <div class="stack-row">
-            <span class="stack-cat">Tooling &amp; Deploy</span>
-            <div class="stack-items">Git &middot; GitHub &middot; Docker &middot; Maven &middot; Render &middot; IntelliJ IDEA &middot; VS Code</div>
+
+          <div class="stack-card">
+            <span class="stack-cat">Dev &amp; Deploy</span>
+            <ul>
+              <li>Git &amp; GitHub</li>
+              <li>Docker</li>
+              <li>Maven</li>
+              <li>Render</li>
+              <li>Jupyter</li>
+              <li>VS Code</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section section-alt">
+    <!-- Contact Dark Feature Band -->
+    <section id="contact" class="contact-band">
       <div class="container contact-grid">
         <div class="contact-left reveal">
-          <p class="mono-label">04 / Contact</p>
-          <h2 class="section-title">Let&rsquo;s build something <em>useful.</em></h2>
+          <p class="mono-label light">04 / Get in Touch</p>
+          <h2 class="contact-title">Let&rsquo;s build something <em>meaningful.</em></h2>
           <p class="contact-lead">
-            Open to software engineering internships, collaborative projects, and conversations about backend development or machine learning.
+            I&rsquo;m open to internships, junior software roles, and interesting collaborations in backend development, machine learning, or web engineering.
           </p>
 
-          <div class="contact-links">
-            <div class="email-row">
-              <a href="mailto:manojsharmaclg123@gmail.com" class="email-link" id="emailAddress">manojsharmaclg123@gmail.com</a>
-              <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
-            </div>
-            <div class="social-links">
-              <a href="https://github.com/manojsharma-clg" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-              <a href="https://github.com/manojsharma-clg/registration-form" target="_blank" rel="noopener noreferrer">Registration Form Repo &#8599;</a>
-            </div>
+          <div class="email-box">
+            <a href="mailto:manojsharmaclg123@gmail.com" class="email-link" id="emailAddress">manojsharmaclg123@gmail.com</a>
+            <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
+          </div>
+
+          <div class="social-row">
+            <a href="https://github.com/manojsharma-clg" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            <a href="https://github.com/manojsharma-clg/registration-form" target="_blank" rel="noopener noreferrer">Registration Form Repo &#8599;</a>
           </div>
         </div>
 
         <form id="contactForm" class="contact-form reveal" novalidate>
           <div class="field">
-            <label for="cName">Name</label>
-            <input id="cName" name="name" type="text" placeholder="Your name" required />
+            <label for="cName">Your Name</label>
+            <input id="cName" name="name" type="text" placeholder="Jane Doe" required />
           </div>
           <div class="field">
-            <label for="cEmail">Email</label>
-            <input id="cEmail" name="email" type="email" placeholder="you@example.com" required />
+            <label for="cEmail">Email Address</label>
+            <input id="cEmail" name="email" type="email" placeholder="jane@example.com" required />
           </div>
           <div class="field">
             <label for="cMessage">Message</label>
-            <textarea id="cMessage" name="message" rows="4" placeholder="Tell me about the role or project..." required></textarea>
+            <textarea id="cMessage" name="message" rows="4" placeholder="Tell me about the role or idea..." required></textarea>
           </div>
           <p class="form-note" id="contactStatus" aria-live="polite"></p>
-          <button type="submit" class="btn btn-primary btn-full">Compose Email Message</button>
+          <button type="submit" class="btn btn-accent btn-full">Send via Email App &#8599;</button>
         </form>
       </div>
     </section>
@@ -356,11 +503,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 Manoj Sharma</span>
+      <span>&copy; 2026 Manoj Sharma &middot; Crafted with HTML, CSS &amp; JS</span>
       <div class="footer-links">
         <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#stack">Stack</a>
         <a href="#top">Back to top &uarr;</a>
       </div>
     </div>
@@ -378,6 +525,9 @@
     </div>
     <div class="modal-body" id="modalBody"></div>
   </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>

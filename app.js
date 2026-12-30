@@ -5,6 +5,17 @@
   const themeToggle = document.getElementById('themeToggle');
   const menuToggle = document.getElementById('menuToggle');
   const mobileNav = document.getElementById('mobileNav');
+  const progressBar = document.getElementById('progressBar');
+  const toastEl = document.getElementById('toast');
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2200);
+  }
 
   // Theme toggle
   const savedTheme = localStorage.getItem('ms-theme');
@@ -41,6 +52,29 @@
     });
   });
 
+  // Scroll progress bar & active nav
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  function handleScroll() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    progressBar.style.width = `${pct}%`;
+
+    const y = window.scrollY + 130;
+    let current = '';
+    sections.forEach((sec) => {
+      if (y >= sec.offsetTop) current = sec.id;
+    });
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+    });
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
   // Scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -53,34 +87,16 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('visible'));
   }
 
-  // Active nav highlighting
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  function updateActiveNav() {
-    const scrollY = window.scrollY + 120;
-    let current = '';
-    sections.forEach((sec) => {
-      if (scrollY >= sec.offsetTop) current = sec.id;
-    });
-    navLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-    });
-  }
-
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
-
   // Project filters
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectRows = document.querySelectorAll('.project-row');
+  const projectCards = document.querySelectorAll('.project-card');
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -90,20 +106,20 @@
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
       });
-      projectRows.forEach((row) => {
-        const match = cat === 'all' || row.dataset.category === cat;
-        row.classList.toggle('hidden', !match);
+      projectCards.forEach((card) => {
+        const match = cat === 'all' || card.dataset.category === cat;
+        card.classList.toggle('hidden', !match);
       });
     });
   });
 
-  // Project detail modal data
+  // Case study modal data
   const PROJECTS = {
     unifilm: {
       cat: 'Full-Stack Web App · 2026',
       title: 'UniFilm',
       summary:
-        'A web application for a university film club built with Spring Boot 4, Thymeleaf, PostgreSQL, and TMDB movie metadata. Focused on a clean paper-and-ink visual style with practical community features.',
+        'A web application for a university film club built with Spring Boot 4, Thymeleaf, PostgreSQL, and TMDB movie metadata. Designed with a warm paper-and-ink ticket aesthetic and practical community workflows.',
       metrics: [
         { val: 'Spring Boot 4', label: 'Backend runtime' },
         { val: 'PostgreSQL + H2', label: 'Prod & test DBs' },
@@ -144,7 +160,7 @@
       cat: 'Web Application · 2026',
       title: 'Student Registration Portal',
       summary:
-        'A straightforward academic admission portal built with plain HTML/CSS/JS and a zero-dependency Node.js backend, designed like a genuine university form and ready for one-click Render deployment.',
+        'A straightforward academic admission portal built with plain HTML/CSS/JS and a zero-dependency Node.js backend, structured like a genuine university form and configured for one-click Render deployment.',
       metrics: [
         { val: '5 Sections', label: 'Student fields' },
         { val: '0 Deps', label: 'Node.js built-ins' },
@@ -252,10 +268,16 @@
     document.body.style.overflow = '';
   }
 
-  projectRows.forEach((row) => {
-    row.addEventListener('click', (e) => {
+  projectCards.forEach((card) => {
+    card.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
-      openProject(row.dataset.project);
+      openProject(card.dataset.project);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProject(card.dataset.project);
+      }
     });
   });
 
@@ -279,14 +301,15 @@
     try {
       await navigator.clipboard.writeText(emailAddr);
       copyBtn.textContent = 'Copied!';
+      showToast('Email copied to clipboard');
       setTimeout(() => (copyBtn.textContent = 'Copy'), 1800);
     } catch {
-      copyBtn.textContent = 'Select & copy';
-      setTimeout(() => (copyBtn.textContent = 'Copy'), 2000);
+      copyBtn.textContent = 'Select';
+      setTimeout(() => (copyBtn.textContent = 'Copy'), 1800);
     }
   });
 
-  // Contact form (opens pre-filled mailto link)
+  // Contact form
   const contactForm = document.getElementById('contactForm');
   const contactStatus = document.getElementById('contactStatus');
 
@@ -307,6 +330,7 @@
     window.location.href = `mailto:${emailAddr}?subject=${subject}&body=${body}`;
 
     contactStatus.className = 'form-note ok';
-    contactStatus.textContent = 'Opening your email client with the message pre-filled.';
+    contactStatus.textContent = 'Opening your email app with the message pre-filled.';
+    showToast('Ready to send in your email app');
   });
 })();
